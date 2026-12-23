@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#123c30">
+<title>Amigo Secreto da Família</title>
+<meta name="description" content="Abra o seu presente e descubra quem você tirou.">
+<meta property="og:title" content="Amigo Secreto da Família">
+<meta property="og:description" content="Abra o seu presente e descubra quem você tirou.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='10' width='26' height='19' rx='2' fill='%23c8372d'/%3E%3Cpath d='M13 10h6v19h-6z' fill='%23f3c969'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pinho:#123c30;--pinho2:#1c5242;--creme:#fbf3df;--tinta:#22302a;--fita:#f3c969;--papel:#c8372d;--papel2:#a92a22;--suave:#5c6a62;--linha:#ddd0b0;
+  --titulo:Caprasimo,Georgia,serif;--texto:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--pinho);color:var(--creme);font:17px/1.5 var(--texto)}
+main{max-width:560px;margin:0 auto;padding:36px 20px 56px}
+h1,h2{font-family:var(--titulo);font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,46px)}
+h2{font-size:23px}
+p{margin:10px 0}
+a{color:var(--fita)}
+[hidden]{display:none!important}
+button,input{font:inherit}
+.btn{min-height:48px;padding:11px 20px;border:0;border-radius:10px;background:var(--fita);color:#33240a;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.06)}
+.btn.grande{width:100%;font-size:19px;min-height:56px;margin-top:20px}
+.btn.leve{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.perigo{background:var(--papel);color:#fff}
+:focus-visible{outline:3px solid var(--fita);outline-offset:3px}
+.cartao :focus-visible,dialog :focus-visible{outline-color:var(--papel)}
+
+/* participante */
+#participante,#inicio{text-align:center}
+#participante main,.centro{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.palco{position:relative;width:260px;height:300px;margin:26px auto 14px;padding:0;border:0;background:none;color:inherit;display:block;cursor:pointer}
+.palco:disabled{cursor:default}
+.caixa{position:absolute;left:20px;right:20px;bottom:0;height:150px;background:var(--papel);border-radius:4px 4px 10px 10px;z-index:3}
+.caixa::before,.tampa::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:36px;margin-left:-18px;background:var(--fita)}
+.tampa{position:absolute;left:8px;right:8px;bottom:144px;height:44px;background:var(--papel2);border-radius:8px;z-index:4;transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .5s .25s}
+.laco{position:absolute;bottom:40px;left:50%;width:124px;margin-left:-62px}
+.etiqueta{position:absolute;z-index:2;left:30px;right:30px;bottom:12px;min-height:128px;padding:16px 10px;border-radius:10px;background:var(--creme);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:transform .8s .25s cubic-bezier(.25,1.2,.5,1),opacity .2s .2s}
+.etiqueta small{color:var(--suave);font-size:15px}
+.etiqueta strong{font:400 32px/1.1 var(--titulo);color:var(--papel2);overflow-wrap:anywhere;margin-top:4px}
+.etiqueta strong.longo{font-size:23px}
+.aberto .tampa{transform:translate(70px,-150px) rotate(28deg);opacity:0}
+.aberto .etiqueta{transform:translateY(-148px);opacity:1}
+.palco:not(.aberto):hover .tampa{transform:translateY(-7px) rotate(-1.5deg)}
+.infos{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin:14px 0 0}
+.infos b{color:var(--fita)}
+.nota{color:#b9cdc3;font-size:15px}
+#depois{min-height:92px}
+
+/* organizador */
+.cartao{background:var(--creme);color:var(--tinta);border-radius:14px;padding:22px 18px;margin-top:22px}
+.cartao p{color:var(--suave)}
+.nomes{list-style:none;margin:14px 0;padding:0;counter-reset:n}
+.nomes li{counter-increment:n;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.nomes li::before{content:counter(n);width:22px;text-align:right;color:var(--suave);font-variant-numeric:tabular-nums}
+input{width:100%;min-width:0;min-height:46px;padding:9px 12px;border:1.5px solid var(--linha);border-radius:9px;background:#fffdf7;color:var(--tinta)}
+input[aria-invalid=true]{border-color:var(--papel)}
+.tirar{flex:none;width:44px;height:46px;border:0;background:none;color:var(--suave);font-size:22px;cursor:pointer;border-radius:9px}
+.tirar:hover{color:var(--papel)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+label{font-weight:600;font-size:15px}
+label input{margin-top:5px;font-weight:400}
+.erro{color:var(--papel2)!important;font-weight:600}
+.links{list-style:none;margin:12px 0 0;padding:0}
+.links li{padding:14px 0;border-top:1px solid var(--linha)}
+.links .quem{display:flex;justify-content:space-between;gap:10px;font-weight:700;overflow-wrap:anywhere}
+.links .ok{flex:none;font-weight:600;font-size:15px;color:#23694f}
+.acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
+.acoes .btn{padding:8px;font-size:16px}
+.acoes .zap{background:#1c5242;color:#fff}
+dialog{max-width:420px;width:calc(100% - 40px);border:0;border-radius:14px;padding:24px;background:var(--creme);color:var(--tinta)}
+dialog::backdrop{background:#071a14c0}
+dialog .acoes{margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="inicio" hidden><main class="centro">
+  <h1>Amigo Secreto da Família</h1>
+  <p id="msgInicio">Para descobrir quem você tirou, abra o link que você recebeu no WhatsApp.</p>
+  <p class="nota"><a href="#organizador">Sou o organizador</a></p>
+</main></section>
+
+<section id="participante" hidden><main>
+  <h1 id="ola"></h1>
+  <p id="instrucao"></p>
+  <button class="palco" id="palco" aria-label="Abrir o presente">
+    <span class="etiqueta" id="etiqueta"></span>
+    <span class="caixa"></span>
+    <span class="tampa"><svg class="laco" viewBox="0 0 124 58" aria-hidden="true"><g fill="#f3c969" stroke="#d9a93f" stroke-width="2"><path d="M60 50C36 56 6 46 8 22 10 0 46 8 62 48Z"/><path d="M64 50c24 6 54-4 52-28C114 0 78 8 62 48Z"/><rect x="51" y="38" width="22" height="19" rx="6"/></g></svg></span>
+  </button>
+  <div id="depois">
+    <div class="infos" id="infos"></div>
+    <button class="btn leve" id="esconder" hidden style="margin-top:16px">Esconder de novo</button>
+  </div>
+  <p class="nota" id="sorteadoEm"></p>
+</main></section>
+
+<section id="organizador" hidden><main>
+  <h1>Painel do organizador</h1>
+
+  <form id="form" class="cartao" novalidate>
+    <h2>Quem vai participar?</h2>
+    <p>Os nomes ficam só neste navegador e dentro dos links.</p>
+    <ol class="nomes" id="nomes"></ol>
+    <button type="button" class="btn leve" id="mais">Adicionar pessoa</button>
+    <div class="campos">
+      <label>Data da troca<input id="data" maxlength="40" autocomplete="off"></label>
+      <label>Valor do presente<input id="valor" maxlength="30" autocomplete="off"></label>
+    </div>
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="btn grande" style="margin-top:6px">Sortear</button>
+  </form>
+
+  <div id="resultado" class="cartao" hidden>
+    <h2 id="tituloRes" tabindex="-1">Sorteio feito!</h2>
+    <p>Envie a cada pessoa o link dela. Não abra o link dos outros, porque ele revela quem a pessoa tirou.</p>
+    <p id="resumo"></p>
+    <ul class="links" id="links"></ul>
+    <button class="btn leve" id="refazer" style="margin-top:8px">Refazer o sorteio</button>
+  </div>
+</main></section>
+
+<dialog id="dlg">
+  <h2>Refazer o sorteio?</h2>
+  <p>Os links atuais saem deste painel, mas continuam abrindo para quem já recebeu. Você precisará enviar links novos para todo mundo.</p>
+  <div class="acoes"><button class="btn leve" id="cancelar">Cancelar</button><button class="btn perigo" id="confirmar">Refazer</button></div>
+</dialog>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const CHAVE = "amigo-secreto-v1", MIN = 3;
+
+/* ---------- sorteio ---------- */
+function aleatorio(n){ // inteiro uniforme em [0,n)
+  const lim = Math.floor(2**32 / n) * n, b = new Uint32Array(1);
+  do crypto.getRandomValues(b); while (b[0] >= lim);
+  return b[0] % n;
+}
+function sortear(n){ // permutação uniforme em que ninguém tira a si mesmo
+  for(;;){
+    const p = [...Array(n).keys()];
+    for(let i = n-1; i > 0; i--){ const j = aleatorio(i+1); [p[i],p[j]] = [p[j],p[i]]; }
+    if(p.every((x,i) => x !== i)) return p;
+  }
+}
+
+/* ---------- link: embaralha o conteúdo para não ser legível a olho nu.
+   Não é criptografia forte: quem tem o link consegue abri-lo. ---------- */
+const B32 = "abcdefghijklmnopqrstuvwxyz234567";
+function paraB32(bytes){
+  let s = "", v = 0, n = 0;
+  for(const b of bytes){ v = (v << 8) | b; n += 8; while(n >= 5){ n -= 5; s += B32[(v >>> n) & 31]; } v &= 255; }
+  return n ? s + B32[(v << (5-n)) & 31] : s;
+}
+function deB32(s){
+  const r = []; let v = 0, n = 0;
+  for(const c of s){ const i = B32.indexOf(c); if(i < 0) return null; v = ((v << 5) | i) & 4095; n += 5; if(n >= 8){ n -= 8; r.push((v >>> n) & 255); } }
+  return Uint8Array.from(r);
+}
+function soma(bytes){ let h = 2166136261; for(const b of bytes) h = Math.imul(h ^ b, 16777619); return h >>> 0; }
+function mascara(bytes, semente){
+  let x = semente || 1;
+  return bytes.map(b => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return b ^ ((x >>> 11) & 255); });
+}
+const texto = d => new TextEncoder().encode(JSON.stringify([d.de, d.para, d.data, d.valor, d.em]));
+function codificar(d, tam){
+  const t = texto(d), corpo = new Uint8Array(tam + 4).fill(32);
+  corpo.set(t, 4);
+  new DataView(corpo.buffer).setUint32(0, soma(corpo.subarray(4)));
+  const sem = crypto.getRandomValues(new Uint8Array(4));
+  return paraB32([...sem, ...mascara(corpo, new DataView(sem.buffer).getUint32(0))]);
+}
+function decodificar(s){
+  try{
+    const b = deB32(s.toLowerCase()); if(!b || b.length < 12) return null;
+    const v = new DataView(b.buffer), c = mascara(b.slice(4), v.getUint32(0));
+    if(new DataView(c.buffer).getUint32(0) !== soma(c.subarray(4))) return null;
+    const [de, para, data, valor, em] = JSON.parse(new TextDecoder().decode(c.subarray(4)));
+    return {de, para, data, valor, em};
+  }catch{ return null; }
+}
+function gerarLinks(nomes, data, valor){
+  const p = sortear(nomes.length), em = Math.floor(Date.now()/60000);
+  const itens = nomes.map((de,i) => ({de, para: nomes[p[i]], data, valor, em}));
+  const tam = Math.max(96, ...itens.map(d => texto(d).length)); // mesmo tamanho para todos
+  return itens.map(d => ({nome: d.de, codigo: codificar(d, tam), enviado: false}));
+}
+const quando = em => new Date(em*60000).toLocaleString("pt-BR", {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(",", " às");
+
+/* ---------- participante ---------- */
+let atual = null;
+function fechar(){
+  $("palco").classList.remove("aberto"); $("palco").disabled = false;
+  $("etiqueta").replaceChildren(); $("infos").replaceChildren(); $("esconder").hidden = true;
+  $("instrucao").textContent = "Este presente é só seu. Veja se não tem ninguém espiando e toque nele para abrir.";
+}
+function abrir(){
+  if(!atual || $("palco").disabled) return;
+  const s = document.createElement("small"), n = document.createElement("strong");
+  s.textContent = "Você tirou"; n.textContent = atual.para; n.classList.toggle("longo", atual.para.length > 11);
+  $("etiqueta").replaceChildren(s, n);
+  $("palco").classList.add("aberto"); $("palco").disabled = true;
+  $("instrucao").textContent = "Agora é segredo! Não conte para ninguém.";
+  for(const [r, v] of [["Troca", atual.data], ["Valor", atual.valor]]) if(v){
+    const e = document.createElement("span"), b = document.createElement("b");
+    b.textContent = r + ": "; e.append(b, v); $("infos").append(e);
+  }
+  $("esconder").hidden = false;
+}
+$("palco").onclick = abrir;
+$("etiqueta").setAttribute("aria-live", "polite");
+$("esconder").onclick = () => { fechar(); $("palco").focus(); };
+
+/* ---------- organizador ---------- */
+let est = {nomes: Array(10).fill(""), data: "24/12 ou 25/12", valor: "R$ 100", links: null, em: null};
+try{ const g = JSON.parse(localStorage.getItem(CHAVE)); if(g && Array.isArray(g.nomes)) est = g; }catch{}
+let salvou = true;
+function salvar(){ try{ localStorage.setItem(CHAVE, JSON.stringify(est)); salvou = true; }catch{ salvou = false; } }
+
+function linhaNome(v){
+  const li = document.createElement("li"), i = document.createElement("input"), b = document.createElement("button");
+  i.value = v; i.maxLength = 30; i.placeholder = "Nome"; i.autocomplete = "off"; i.setAttribute("aria-label", "Nome do participante");
+  b.type = "button"; b.className = "tirar"; b.textContent = "×"; b.setAttribute("aria-label", "Remover esta pessoa");
+  b.onclick = () => { li.remove(); lerForm(); };
+  li.append(i, b); return li;
+}
+const campos = () => [...$("nomes").querySelectorAll("input")];
+function lerForm(){
+  est.nomes = campos().map(i => i.value); est.data = $("data").value.trim(); est.valor = $("valor").value.trim(); salvar();
+}
+function linkDe(l){ return location.href.split("#")[0] + "#" + l.codigo; }
+function mensagem(l){ return `Oi, ${l.nome}! O sorteio do nosso amigo secreto foi feito 🎁\nAbra o seu link para descobrir quem você tirou (é só seu, não compartilhe):\n${linkDe(l)}`; }
+async function copiar(t){
+  try{ await navigator.clipboard.writeText(t); return true; }catch{}
+  const a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; document.body.append(a); a.select();
+  let ok = false; try{ ok = document.execCommand("copy"); }catch{} a.remove(); return ok;
+}
+function desenhar(){
+  const feito = !!est.links;
+  $("form").hidden = feito; $("resultado").hidden = !feito;
+  if(!feito){
+    $("nomes").replaceChildren(...est.nomes.map(linhaNome)); $("data").value = est.data; $("valor").value = est.valor; $("erro").textContent = ""; return;
+  }
+  $("resumo").textContent = `Sorteio de ${quando(est.em)}, com ${est.links.length} pessoas.` + (salvou ? "" : " Atenção: este navegador não salvou os links. Envie todos antes de fechar a página.");
+  $("links").replaceChildren(...est.links.map(l => {
+    const li = document.createElement("li"), q = document.createElement("div"), n = document.createElement("span"), ok = document.createElement("span");
+    q.className = "quem"; n.textContent = l.nome; ok.className = "ok"; ok.textContent = l.enviado ? "✓ " + l.enviado : ""; q.append(n, ok);
+    const marcar = t => { l.enviado = t; ok.textContent = "✓ " + t; salvar(); };
+    const ac = document.createElement("div"); ac.className = "acoes";
+    const z = document.createElement("a"); z.className = "btn zap"; z.textContent = "WhatsApp"; z.target = "_blank"; z.rel = "noopener noreferrer";
+    z.href = "https://wa.me/?text=" + encodeURIComponent(mensagem(l)); z.setAttribute("aria-label", "Enviar no WhatsApp para " + l.nome); z.onclick = () => marcar("WhatsApp aberto");
+    const c = document.createElement("button"); c.className = "btn leve"; c.textContent = "Copiar"; c.setAttribute("aria-label", "Copiar mensagem de " + l.nome);
+    c.onclick = async () => { if(await copiar(mensagem(l))) marcar("Copiado"); else ok.textContent = "Não consegui copiar"; };
+    ac.append(z, c); li.append(q, ac); return li;
+  }));
+}
+$("form").oninput = e => { e.target.removeAttribute("aria-invalid"); $("erro").textContent = ""; lerForm(); };
+$("mais").onclick = () => { const l = linhaNome(""); $("nomes").append(l); l.firstChild.focus(); lerForm(); };
+$("form").onsubmit = e => {
+  e.preventDefault(); lerForm();
+  const vistos = new Set(), nomes = [];
+  for(const i of campos()){
+    const n = i.value.trim().replace(/\s+/g, " "); if(!n) continue;
+    const k = n.toLocaleLowerCase("pt-BR");
+    if(vistos.has(k)){ i.setAttribute("aria-invalid", "true"); i.focus(); $("erro").textContent = `“${n}” aparece duas vezes. Use um sobrenome ou apelido para diferenciar.`; return; }
+    vistos.add(k); nomes.push(n);
+  }
+  if(nomes.length < MIN){ $("erro").textContent = `Preencha pelo menos ${MIN} nomes.`; return; }
+  est.nomes = nomes; est.links = gerarLinks(nomes, est.data, est.valor); est.em = Math.floor(Date.now()/60000);
+  salvar(); desenhar(); scrollTo(0,0); $("tituloRes").focus();
+};
+$("refazer").onclick = () => $("dlg").showModal();
+$("cancelar").onclick = () => $("dlg").close();
+$("confirmar").onclick = () => { $("dlg").close(); est.links = null; est.em = null; salvar(); desenhar(); scrollTo(0,0); };
+
+/* ---------- rotas ---------- */
+function rota(){
+  const h = location.hash.slice(1); let tela = "inicio"; atual = null;
+  $("msgInicio").textContent = "Para descobrir quem você tirou, abra o link que você recebeu no WhatsApp.";
+  if(h === "organizador"){ tela = "organizador"; desenhar(); }
+  else if(h){
+    atual = decodificar(h);
+    if(atual){ tela = "participante"; $("ola").textContent = `Olá, ${atual.de}!`; $("sorteadoEm").textContent = "Sorteio de " + quando(atual.em); fechar(); }
+    else $("msgInicio").textContent = "Este link está incompleto. Copie o link inteiro da mensagem ou peça um novo ao organizador.";
+  }
+  for(const s of ["inicio","participante","organizador"]) $(s).hidden = s !== tela;
+}
+addEventListener("hashchange", rota); rota();
+</script>
+</body>
+</html>
