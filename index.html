@@ -77,6 +77,8 @@ label input{margin-top:5px;font-weight:400}
 .acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px}
 .acoes .btn{padding:8px;font-size:16px}
 .acoes .zap{background:#1c5242;color:#fff}
+.hora{border-top:1px solid var(--linha);padding:20px 0;margin-top:6px}
+.hora strong{display:block;font:400 30px/1.15 var(--titulo);color:var(--papel2);overflow-wrap:anywhere}
 dialog{max-width:420px;width:calc(100% - 40px);border:0;border-radius:14px;padding:24px;background:var(--creme);color:var(--tinta)}
 dialog::backdrop{background:#071a14c0}
 dialog .acoes{margin-top:18px}
@@ -127,6 +129,12 @@ dialog .acoes{margin-top:18px}
     <p>Envie a cada pessoa o link dela. Não abra o link dos outros, porque ele revela quem a pessoa tirou.</p>
     <p id="resumo"></p>
     <ul class="links" id="links"></ul>
+    <div class="hora">
+      <h2>Na hora da troca</h2>
+      <p>O app escolhe quem começa para a roda durar o máximo possível, sem mostrar quem tirou quem.</p>
+      <div id="vez" role="status"></div>
+      <button class="btn" id="comecar">Ver quem começa</button>
+    </div>
     <button class="btn leve" id="refazer" style="margin-top:8px">Refazer o sorteio</button>
   </div>
 </main></section>
@@ -199,6 +207,17 @@ function gerarLinks(nomes, data, valor){
 }
 const quando = em => new Date(em*60000).toLocaleString("pt-BR", {day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).replace(",", " às");
 
+/* Quem começa: um nome sorteado de cada roda, da maior roda para a menor. */
+function inicios(links){
+  const tirou = new Map(links.map(l => { const d = decodificar(l.codigo); return [d.de, d.para]; })), rodas = [];
+  while(tirou.size){
+    const roda = []; let x = tirou.keys().next().value;
+    while(tirou.has(x)){ roda.push(x); const y = tirou.get(x); tirou.delete(x); x = y; }
+    rodas.push(roda);
+  }
+  return rodas.sort((a,b) => b.length - a.length).map(q => q[aleatorio(q.length)]);
+}
+
 /* ---------- participante ---------- */
 let atual = null;
 function fechar(){
@@ -253,6 +272,7 @@ function desenhar(){
   if(!feito){
     $("nomes").replaceChildren(...est.nomes.map(linhaNome)); $("data").value = est.data; $("valor").value = est.valor; $("erro").textContent = ""; return;
   }
+  passo = 0; $("vez").replaceChildren(); $("comecar").textContent = "Ver quem começa";
   $("resumo").textContent = `Sorteio de ${quando(est.em)}, com ${est.links.length} pessoas.` + (salvou ? "" : " Atenção: este navegador não salvou os links. Envie todos antes de fechar a página.");
   $("links").replaceChildren(...est.links.map(l => {
     const li = document.createElement("li"), q = document.createElement("div"), n = document.createElement("span"), ok = document.createElement("span");
@@ -281,9 +301,19 @@ $("form").onsubmit = e => {
   est.nomes = nomes; est.links = gerarLinks(nomes, est.data, est.valor); est.em = Math.floor(Date.now()/60000);
   salvar(); desenhar(); scrollTo(0,0); $("tituloRes").focus();
 };
+let passo = 0;
+$("comecar").onclick = () => {
+  if(!est.inicios){ est.inicios = inicios(est.links); salvar(); }
+  const nome = est.inicios[passo], p = document.createElement("p"), n = document.createElement("strong");
+  if(nome){
+    n.textContent = nome;
+    p.textContent = (passo ? "recomeça a troca." : "começa a troca.") + " Quem for revelado é o próximo a entregar. Só toque no botão abaixo se a roda fechar e ainda faltar gente.";
+    $("vez").replaceChildren(n, p); $("comecar").textContent = "A roda fechou: quem recomeça?"; passo++;
+  }else{ p.textContent = "Todos já participaram. Feliz Natal!"; $("vez").replaceChildren(p); $("comecar").textContent = "Voltar ao começo"; passo = 0; }
+};
 $("refazer").onclick = () => $("dlg").showModal();
 $("cancelar").onclick = () => $("dlg").close();
-$("confirmar").onclick = () => { $("dlg").close(); est.links = null; est.em = null; salvar(); desenhar(); scrollTo(0,0); };
+$("confirmar").onclick = () => { $("dlg").close(); est.links = null; est.em = null; est.inicios = null; salvar(); desenhar(); scrollTo(0,0); };
 
 /* ---------- rotas ---------- */
 function rota(){
